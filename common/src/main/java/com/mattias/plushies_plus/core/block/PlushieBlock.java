@@ -29,17 +29,19 @@ import javax.annotation.Nullable;
 public class PlushieBlock extends Block {
 
     // todo: abstract to registration
-    public static final int TOTAL_POSES = 2;
+    public static final int TOTAL_POSES = 3;
     public static final int POSE_LIMIT = TOTAL_POSES - 1;
 
      public static final IntegerProperty POSE = IntegerProperty.create("pose", 0, POSE_LIMIT); // 1 -> second pose
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
     protected static final VoxelShape[] SHAPE_BY_POSE = new VoxelShape[]{
-            // index 0 / pose 1
+            // index 0 / pose 1 sitting center
             Block.box(4.0D, 0.0D, 4.0D, 12.0D, 8.0D, 12.0D),
-            // index 1, pose 2
-            Block.box(4.0D, 0.0D, 0.0D, 12.0D, 8.0D, 8.0D)
+            // index 1, pose 2 sitting edge
+            Block.box(0.0D, 0.0D, 4.0D, 8.0D, 8.0D, 12.0D),
+            // index 2, pose 3 sitting back
+            Block.box(4.0D, 0.0D, 8.0D, 12.0D, 8.0D, 16.0D)
     };
 
     private @Nullable SoundEvent interactionSound = null;
